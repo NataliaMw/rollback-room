@@ -133,7 +133,6 @@ def run_loop() -> dict:
         for (frm, to, txt) in chain:
             br.post_step(agents, rid, frm, to, txt)
         # the real per-revision steps
-        prev = "author"
         for who, txt in events:
             mp = {"qa": "qa", "reviewer": "reviewer", "author": "author", "architect": "architect"}
             cur = mp.get(who, "runner")
@@ -143,7 +142,7 @@ def run_loop() -> dict:
                      f"Tests green ✅ — shipped after {revisions} revision(s)."
                      + (" Fix written live by AI/ML API." if used_model else ""))
         band_room = br.room_url(rid)
-    except Exception as e:
+    except Exception:
         band_room = None
 
     return {"events": events, "status": status, "revisions": revisions,

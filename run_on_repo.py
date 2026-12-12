@@ -124,11 +124,9 @@ def main() -> int:
         backup = open(target, encoding="utf-8", errors="ignore").read()
 
     events = []  # (from, to, text) for optional Band-room mirroring
-    final_rev = 0
     try:
         for rev in range(args.max_revisions + 1):
             res = qa.run_command(args.test, cwd=repo)
-            final_rev = rev
             print(f"\n  ┃ QAEngineer ▸ revision {rev}: `{args.test}` → {res.icon}")
             events.append(("qa", "reviewer", f"revision {rev}: ran the real test → {'PASS' if res.passed else 'FAIL'}"))
             if res.passed:
